@@ -15,14 +15,14 @@ concurrency:
 
 jobs:
   build:
-    uses: Ilyes512/github-actions/.github/workflows/build-php.yml@1.0.4
+    uses: specsnl/github-actions/.github/workflows/build-php.yml@3.2.1
     strategy:
       fail-fast: false
       matrix:
         runs-on:
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             platform: linux/amd64
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-26.04-arm
             platform: linux/arm64
         docker:
           - dockerfile: fpm/Dockerfile
@@ -36,7 +36,7 @@ jobs:
       dockerfile: ${{ matrix.docker.dockerfile }}
 
   merge:
-    uses: Ilyes512/github-actions/.github/workflows/merge-php.yml@1.0.4
+    uses: specsnl/github-actions/.github/workflows/merge-php.yml@3.2.1
     needs: build
     strategy:
       matrix:
@@ -44,5 +44,5 @@ jobs:
           - ghcr.io/${{ github.repository }}
           - ghcr.io/${{ github.repository }}/apache
     with:
-      runs-on: ubuntu-24.04
+      runs-on: ubuntu-26.04
       image-name: ${{ matrix.image-name }}
